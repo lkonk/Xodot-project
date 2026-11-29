@@ -1,0 +1,1830 @@
+[gd_scene load_steps=39 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_manager"]
+[ext_resource type="Script" path="res://scripts/jogador.gd" id="2_player"]
+
+[sub_resource type="Environment" id="Clima"]
+background_mode = 1
+background_color = Color(0.6235, 0.6824, 0.6196, 1)
+ambient_light_source = 2
+ambient_light_energy = 0.8
+fog_enabled = true
+fog_density = 0.012
+fog_light_color = Color(0.6627, 0.7176, 0.6549, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_musgo"]
+albedo_color = Color(0.3176, 0.3608, 0.2706, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="box_musgo"]
+material = SubResource("Mat_musgo")
+
+[sub_resource type="BoxShape3D" id="Piso"]
+size = Vector3(65, 0.7, 65)
+
+[sub_resource type="StandardMaterial3D" id="Mat_barro"]
+albedo_color = Color(0.4588, 0.3961, 0.2941, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="box_barro"]
+material = SubResource("Mat_barro")
+
+[sub_resource type="StandardMaterial3D" id="Mat_tronco"]
+albedo_color = Color(0.3333, 0.2627, 0.2, 1)
+roughness = 0.92
+
+[sub_resource type="CylinderMesh" id="pole_tronco"]
+material = SubResource("Mat_tronco")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_folha"]
+albedo_color = Color(0.1725, 0.2863, 0.251, 1)
+roughness = 0.92
+
+[sub_resource type="CylinderMesh" id="cone_folha"]
+material = SubResource("Mat_folha")
+top_radius = 0
+bottom_radius = 0.5
+height = 1
+radial_segments = 7
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_copa"]
+albedo_color = Color(0.2392, 0.3569, 0.2627, 1)
+roughness = 0.92
+
+[sub_resource type="CylinderMesh" id="cone_copa"]
+material = SubResource("Mat_copa")
+top_radius = 0
+bottom_radius = 0.5
+height = 1
+radial_segments = 7
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_couro"]
+albedo_color = Color(0.4039, 0.3255, 0.2353, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="box_couro"]
+material = SubResource("Mat_couro")
+
+[sub_resource type="BoxMesh" id="box_tronco"]
+material = SubResource("Mat_tronco")
+
+[sub_resource type="StandardMaterial3D" id="Mat_ouro"]
+albedo_color = Color(0.8941, 0.7098, 0.4, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="box_ouro"]
+material = SubResource("Mat_ouro")
+
+[sub_resource type="CapsuleShape3D" id="Capsula"]
+radius = 0.36
+height = 1.76
+
+[sub_resource type="StandardMaterial3D" id="Mat_manto"]
+albedo_color = Color(0.1529, 0.2392, 0.2745, 1)
+roughness = 0.92
+
+[sub_resource type="CapsuleMesh" id="body_manto"]
+material = SubResource("Mat_manto")
+radius = 0.36
+height = 1
+radial_segments = 8
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="Mat_metal"]
+albedo_color = Color(0.6431, 0.6784, 0.6627, 1)
+roughness = 0.92
+
+[sub_resource type="CylinderMesh" id="pole_metal"]
+material = SubResource("Mat_metal")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CapsuleMesh" id="body_couro"]
+material = SubResource("Mat_couro")
+radius = 0.36
+height = 1
+radial_segments = 8
+rings = 3
+
+[sub_resource type="BoxMesh" id="box_metal"]
+material = SubResource("Mat_metal")
+
+[sub_resource type="StandardMaterial3D" id="Mat_peste"]
+albedo_color = Color(0.3569, 0.3961, 0.3137, 1)
+roughness = 0.92
+
+[sub_resource type="CapsuleMesh" id="body_peste"]
+material = SubResource("Mat_peste")
+radius = 0.36
+height = 1
+radial_segments = 8
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="Mat_pedra"]
+albedo_color = Color(0.4667, 0.4824, 0.4431, 1)
+roughness = 0.92
+
+[sub_resource type="CylinderMesh" id="pole_pedra"]
+material = SubResource("Mat_pedra")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_olho"]
+albedo_color = Color(0.7961, 0.8431, 0.5333, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="box_olho"]
+material = SubResource("Mat_olho")
+
+[sub_resource type="CylinderMesh" id="cone_couro"]
+material = SubResource("Mat_couro")
+top_radius = 0
+bottom_radius = 0.5
+height = 1
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CapsuleMesh" id="body_tronco"]
+material = SubResource("Mat_tronco")
+radius = 0.36
+height = 1
+radial_segments = 8
+rings = 3
+
+[sub_resource type="CylinderMesh" id="cone_tronco"]
+material = SubResource("Mat_tronco")
+top_radius = 0
+bottom_radius = 0.5
+height = 1
+radial_segments = 7
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_vermelho"]
+albedo_color = Color(0.4588, 0.2627, 0.298, 1)
+roughness = 0.92
+
+[sub_resource type="CapsuleMesh" id="body_vermelho"]
+material = SubResource("Mat_vermelho")
+radius = 0.36
+height = 1
+radial_segments = 8
+rings = 3
+
+[sub_resource type="CylinderMesh" id="cone_vermelho"]
+material = SubResource("Mat_vermelho")
+top_radius = 0
+bottom_radius = 0.5
+height = 1
+radial_segments = 7
+rings = 1
+
+[node name="Oakhaven" type="Node3D"]
+script = ExtResource("1_manager")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Clima")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.85, -0.62, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 49.0
+
+[node name="Chao" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.35, 0)
+
+[node name="Terra" type="MeshInstance3D" parent="Chao"]
+position = Vector3(0, 0, 0)
+scale = Vector3(65, 0.7, 65)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_musgo")
+
+[node name="Colisao" type="CollisionShape3D" parent="Chao"]
+shape = SubResource("Piso")
+
+[node name="Trilha" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.006, 0)
+scale = Vector3(2.1, 0.012, 32)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_barro")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+projection = 1
+current = true
+size = 20
+position = Vector3(14, 17, 14)
+rotation = Vector3(-0.71, 0.785, 0)
+
+[node name="Pinheiro01" type="Node3D" parent="."]
+position = Vector3(0.0, 0, 20.0325)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro01"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro01"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro01"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro01"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro02" type="Node3D" parent="."]
+position = Vector3(3.5263, 0, 23.3952)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro02"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro02"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro02"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro02"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro03" type="Node3D" parent="."]
+position = Vector3(6.4985, 0, 21.0677)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro03"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro03"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro03"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro03"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro04" type="Node3D" parent="."]
+position = Vector3(9.4797, 0, 19.6849)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro04"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro04"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro04"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro04"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro05" type="Node3D" parent="."]
+position = Vector3(14.4329, 0, 21.1692)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro05"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro05"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro05"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro05"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro06" type="Node3D" parent="."]
+position = Vector3(15.1635, 0, 16.3423)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro06"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro06"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro06"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro06"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro07" type="Node3D" parent="."]
+position = Vector3(19.4081, 0, 15.4774)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro07"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro07"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro07"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro07"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro08" type="Node3D" parent="."]
+position = Vector3(20.0827, 0, 11.5948)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro08"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro08"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro08"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro08"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro09" type="Node3D" parent="."]
+position = Vector3(19.2788, 0, 7.5664)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro09"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro09"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro09"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro09"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro10" type="Node3D" parent="."]
+position = Vector3(22.451, 0, 5.1243)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro10"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro10"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro10"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro10"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro11" type="Node3D" parent="."]
+position = Vector3(23.4836, 0, 1.7599)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro11"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro11"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro11"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro11"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro12" type="Node3D" parent="."]
+position = Vector3(22.4762, 0, -1.6844)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro12"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro12"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro12"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro12"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro13" type="Node3D" parent="."]
+position = Vector3(22.8639, 0, -5.2185)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro13"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro13"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro13"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro13"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro14" type="Node3D" parent="."]
+position = Vector3(21.5347, 0, -8.4517)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro14"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro14"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro14"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro14"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro15" type="Node3D" parent="."]
+position = Vector3(20.7625, 0, -11.9872)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro15"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro15"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro15"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro15"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro16" type="Node3D" parent="."]
+position = Vector3(19.203, 0, -15.3139)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro16"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro16"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro16"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro16"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro17" type="Node3D" parent="."]
+position = Vector3(13.7301, 0, -14.7975)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro17"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro17"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro17"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro17"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro18" type="Node3D" parent="."]
+position = Vector3(12.1449, 0, -17.8133)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro18"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro18"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro18"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro18"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro19" type="Node3D" parent="."]
+position = Vector3(10.4591, 0, -21.7185)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro19"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro19"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro19"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro19"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro20" type="Node3D" parent="."]
+position = Vector3(6.8376, 0, -22.1668)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro20"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro20"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro20"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro20"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro21" type="Node3D" parent="."]
+position = Vector3(3.0651, 0, -20.3355)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro21"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro21"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro21"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro21"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro22" type="Node3D" parent="."]
+position = Vector3(0.0, 0, -23.8817)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro22"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro22"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro22"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro22"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro23" type="Node3D" parent="."]
+position = Vector3(-3.7337, 0, -24.7712)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro23"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro23"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro23"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro23"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro24" type="Node3D" parent="."]
+position = Vector3(-7.5712, 0, -24.5454)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro24"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro24"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro24"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro24"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro25" type="Node3D" parent="."]
+position = Vector3(-9.4514, 0, -19.626)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro25"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro25"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro25"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro25"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro26" type="Node3D" parent="."]
+position = Vector3(-14.2956, 0, -20.9678)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro26"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro26"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro26"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro26"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro27" type="Node3D" parent="."]
+position = Vector3(-14.7493, 0, -15.896)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro27"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro27"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro27"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro27"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro28" type="Node3D" parent="."]
+position = Vector3(-16.2251, 0, -12.9391)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro28"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro28"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro28"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro28"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro29" type="Node3D" parent="."]
+position = Vector3(-21.8827, 0, -12.634)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro29"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro29"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro29"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro29"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro30" type="Node3D" parent="."]
+position = Vector3(-22.9983, 0, -9.0262)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro30"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro30"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro30"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro30"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro31" type="Node3D" parent="."]
+position = Vector3(-25.2234, 0, -5.7571)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro31"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro31"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro31"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro31"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro32" type="Node3D" parent="."]
+position = Vector3(-22.2889, 0, -1.6703)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro32"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro32"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro32"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro32"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro33" type="Node3D" parent="."]
+position = Vector3(-21.3445, 0, 1.5995)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro33"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro33"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro33"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro33"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro34" type="Node3D" parent="."]
+position = Vector3(-22.8556, 0, 5.2167)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro34"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro34"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro34"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro34"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro35" type="Node3D" parent="."]
+position = Vector3(-24.0987, 0, 9.458)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro35"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro35"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro35"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro35"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro36" type="Node3D" parent="."]
+position = Vector3(-21.2568, 0, 12.2726)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro36"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro36"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro36"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro36"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro37" type="Node3D" parent="."]
+position = Vector3(-17.0249, 0, 13.5769)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro37"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro37"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro37"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro37"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro38" type="Node3D" parent="."]
+position = Vector3(-16.9255, 0, 18.2413)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro38"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro38"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro38"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro38"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro39" type="Node3D" parent="."]
+position = Vector3(-13.7534, 0, 20.1726)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro39"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro39"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro39"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro39"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro40" type="Node3D" parent="."]
+position = Vector3(-8.8453, 0, 18.3674)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro40"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro40"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro40"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro40"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro41" type="Node3D" parent="."]
+position = Vector3(-7.4381, 0, 24.1138)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro41"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro41"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro41"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro41"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Pinheiro42" type="Node3D" parent="."]
+position = Vector3(-3.0128, 0, 19.9883)
+
+[node name="Tronco" type="MeshInstance3D" parent="Pinheiro42"]
+position = Vector3(0, 1, 0)
+scale = Vector3(0.49, 2, 0.49)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_tronco")
+
+[node name="Copa1" type="MeshInstance3D" parent="Pinheiro42"]
+position = Vector3(0, 2.0, 0)
+scale = Vector3(3.05, 2.45, 3.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa2" type="MeshInstance3D" parent="Pinheiro42"]
+position = Vector3(0, 2.83, 0)
+scale = Vector3(2.43, 2.09, 2.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_folha")
+
+[node name="Copa3" type="MeshInstance3D" parent="Pinheiro42"]
+position = Vector3(0, 3.66, 0)
+scale = Vector3(1.81, 1.73, 1.81)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_copa")
+
+[node name="Cabana1" type="Node3D" parent="."]
+position = Vector3(-16, 0, 7)
+
+[node name="Paredes" type="MeshInstance3D" parent="Cabana1"]
+position = Vector3(0, 1, 0)
+scale = Vector3(3.5, 2, 2.5)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_couro")
+
+[node name="Telhado1" type="MeshInstance3D" parent="Cabana1"]
+position = Vector3(0, 2.38, -0.75)
+scale = Vector3(3.95, 0.22, 1.92)
+rotation = Vector3(-0.54, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="Telhado3" type="MeshInstance3D" parent="Cabana1"]
+position = Vector3(0, 2.38, 0.75)
+scale = Vector3(3.95, 0.22, 1.92)
+rotation = Vector3(0.54, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="Porta" type="MeshInstance3D" parent="Cabana1"]
+position = Vector3(0.45, 0.71, 1.28)
+scale = Vector3(0.71, 1.42, 0.09)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="Janela" type="MeshInstance3D" parent="Cabana1"]
+position = Vector3(-0.72, 1.25, 1.27)
+scale = Vector3(0.53, 0.47, 0.08)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_ouro")
+
+[node name="Cabana2" type="Node3D" parent="."]
+position = Vector3(16, 0, 6)
+
+[node name="Paredes" type="MeshInstance3D" parent="Cabana2"]
+position = Vector3(0, 1, 0)
+scale = Vector3(3.5, 2, 2.5)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_couro")
+
+[node name="Telhado1" type="MeshInstance3D" parent="Cabana2"]
+position = Vector3(0, 2.38, -0.75)
+scale = Vector3(3.95, 0.22, 1.92)
+rotation = Vector3(-0.54, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="Telhado3" type="MeshInstance3D" parent="Cabana2"]
+position = Vector3(0, 2.38, 0.75)
+scale = Vector3(3.95, 0.22, 1.92)
+rotation = Vector3(0.54, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="Porta" type="MeshInstance3D" parent="Cabana2"]
+position = Vector3(0.45, 0.71, 1.28)
+scale = Vector3(0.71, 1.42, 0.09)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="Janela" type="MeshInstance3D" parent="Cabana2"]
+position = Vector3(-0.72, 1.25, 1.27)
+scale = Vector3(0.53, 0.47, 0.08)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_ouro")
+
+[node name="Cabana3" type="Node3D" parent="."]
+position = Vector3(-15, 0, -11)
+
+[node name="Paredes" type="MeshInstance3D" parent="Cabana3"]
+position = Vector3(0, 1, 0)
+scale = Vector3(3.5, 2, 2.5)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_couro")
+
+[node name="Telhado1" type="MeshInstance3D" parent="Cabana3"]
+position = Vector3(0, 2.38, -0.75)
+scale = Vector3(3.95, 0.22, 1.92)
+rotation = Vector3(-0.54, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="Telhado3" type="MeshInstance3D" parent="Cabana3"]
+position = Vector3(0, 2.38, 0.75)
+scale = Vector3(3.95, 0.22, 1.92)
+rotation = Vector3(0.54, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="Porta" type="MeshInstance3D" parent="Cabana3"]
+position = Vector3(0.45, 0.71, 1.28)
+scale = Vector3(0.71, 1.42, 0.09)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="Janela" type="MeshInstance3D" parent="Cabana3"]
+position = Vector3(-0.72, 1.25, 1.27)
+scale = Vector3(0.53, 0.47, 0.08)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_ouro")
+
+[node name="Cabana4" type="Node3D" parent="."]
+position = Vector3(15, 0, -11)
+
+[node name="Paredes" type="MeshInstance3D" parent="Cabana4"]
+position = Vector3(0, 1, 0)
+scale = Vector3(3.5, 2, 2.5)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_couro")
+
+[node name="Telhado1" type="MeshInstance3D" parent="Cabana4"]
+position = Vector3(0, 2.38, -0.75)
+scale = Vector3(3.95, 0.22, 1.92)
+rotation = Vector3(-0.54, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="Telhado3" type="MeshInstance3D" parent="Cabana4"]
+position = Vector3(0, 2.38, 0.75)
+scale = Vector3(3.95, 0.22, 1.92)
+rotation = Vector3(0.54, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="Porta" type="MeshInstance3D" parent="Cabana4"]
+position = Vector3(0.45, 0.71, 1.28)
+scale = Vector3(0.71, 1.42, 0.09)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="Janela" type="MeshInstance3D" parent="Cabana4"]
+position = Vector3(-0.72, 1.25, 1.27)
+scale = Vector3(0.53, 0.47, 0.08)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_ouro")
+
+[node name="Jogador" type="CharacterBody3D" parent="."]
+script = ExtResource("2_player")
+
+[node name="Colisao" type="CollisionShape3D" parent="Jogador"]
+position = Vector3(0, 0.88, 0)
+shape = SubResource("Capsula")
+
+[node name="Corpo" type="Node3D" parent="Jogador"]
+position = Vector3(0, 0, 0)
+
+[node name="Tunica" type="MeshInstance3D" parent="Jogador/Corpo"]
+position = Vector3(0, 1.04, 0)
+scale = Vector3(0.93, 0.89, 0.76)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_manto")
+
+[node name="Elmo" type="MeshInstance3D" parent="Jogador/Corpo"]
+position = Vector3(0, 1.68, 0)
+scale = Vector3(0.55, 0.47, 0.51)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_metal")
+
+[node name="Viseira" type="MeshInstance3D" parent="Jogador/Corpo"]
+position = Vector3(0, 1.72, 0.235)
+scale = Vector3(0.42, 0.085, 0.055)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_tronco")
+
+[node name="PernaDireita" type="Node3D" parent="Jogador/Corpo"]
+position = Vector3(0.17, 0.69, 0)
+
+[node name="Bota" type="MeshInstance3D" parent="Jogador/Corpo/PernaDireita"]
+position = Vector3(0, -0.32, 0)
+scale = Vector3(0.38, 0.67, 0.5)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_couro")
+
+[node name="PernaEsquerda" type="Node3D" parent="Jogador/Corpo"]
+position = Vector3(-0.17, 0.69, 0)
+
+[node name="Bota" type="MeshInstance3D" parent="Jogador/Corpo/PernaEsquerda"]
+position = Vector3(0, -0.32, 0)
+scale = Vector3(0.38, 0.67, 0.5)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_couro")
+
+[node name="BracoDireito" type="Node3D" parent="Jogador/Corpo"]
+position = Vector3(0.38, 1.34, 0)
+
+[node name="Manga" type="MeshInstance3D" parent="Jogador/Corpo/BracoDireito"]
+position = Vector3(0, -0.18, 0)
+scale = Vector3(0.35, 0.45, 0.38)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_manto")
+
+[node name="Guarda" type="MeshInstance3D" parent="Jogador/Corpo/BracoDireito"]
+position = Vector3(0, -0.34, 0.17)
+scale = Vector3(0.28, 0.08, 0.1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_ouro")
+
+[node name="Lamina" type="MeshInstance3D" parent="Jogador/Corpo/BracoDireito"]
+position = Vector3(0, -0.29, 0.52)
+scale = Vector3(0.09, 0.095, 0.75)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_metal")
+
+[node name="Lampiao" type="MeshInstance3D" parent="Jogador/Corpo"]
+position = Vector3(-0.4, 0.88, 0.1)
+scale = Vector3(0.22, 0.25, 0.2)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_ouro")
+
+[node name="Lanterna" type="OmniLight3D" parent="Jogador/Corpo"]
+position = Vector3(-0.41, 1, 0.13)
+light_color = Color(1.0, 0.7569, 0.4392, 1)
+omni_range = 5.0
+
+[node name="Modelos" type="Node3D" parent="."]
+visible = false
+
+[node name="Errante" type="Node3D" parent="Modelos"]
+position = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Tronco" type="MeshInstance3D" parent="Modelos/Errante"]
+position = Vector3(0, 0.94, 0)
+scale = Vector3(1, 0.99, 0.88)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_peste")
+
+[node name="Mascara" type="MeshInstance3D" parent="Modelos/Errante"]
+position = Vector3(0, 1.63, 0)
+scale = Vector3(0.44, 0.43, 0.4)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_pedra")
+
+[node name="Olho1" type="MeshInstance3D" parent="Modelos/Errante"]
+position = Vector3(-0.13, 1.67, 0.2)
+scale = Vector3(0.085, 0.07, 0.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_olho")
+
+[node name="Perna1" type="MeshInstance3D" parent="Modelos/Errante"]
+position = Vector3(-0.19, 0.35, 0)
+scale = Vector3(0.4, 0.7, 0.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_peste")
+
+[node name="Garra1" type="MeshInstance3D" parent="Modelos/Errante"]
+position = Vector3(-0.43, 1.05, 0.16)
+scale = Vector3(0.17, 0.66, 0.2)
+rotation = Vector3(0.46, 0, -0.25)
+mesh = SubResource("cone_couro")
+
+[node name="Olho3" type="MeshInstance3D" parent="Modelos/Errante"]
+position = Vector3(0.13, 1.67, 0.2)
+scale = Vector3(0.085, 0.07, 0.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_olho")
+
+[node name="Perna3" type="MeshInstance3D" parent="Modelos/Errante"]
+position = Vector3(0.19, 0.35, 0)
+scale = Vector3(0.4, 0.7, 0.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_peste")
+
+[node name="Garra3" type="MeshInstance3D" parent="Modelos/Errante"]
+position = Vector3(0.43, 1.05, 0.16)
+scale = Vector3(0.17, 0.66, 0.2)
+rotation = Vector3(0.46, 0, 0.25)
+mesh = SubResource("cone_couro")
+
+[node name="Ceifador" type="Node3D" parent="Modelos"]
+position = Vector3(0, 0, 0)
+scale = Vector3(1.9, 1.9, 1.9)
+
+[node name="Tronco" type="MeshInstance3D" parent="Modelos/Ceifador"]
+position = Vector3(0, 0.94, 0)
+scale = Vector3(1, 0.99, 0.88)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_tronco")
+
+[node name="Mascara" type="MeshInstance3D" parent="Modelos/Ceifador"]
+position = Vector3(0, 1.63, 0)
+scale = Vector3(0.44, 0.43, 0.4)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_pedra")
+
+[node name="Olho1" type="MeshInstance3D" parent="Modelos/Ceifador"]
+position = Vector3(-0.13, 1.67, 0.2)
+scale = Vector3(0.085, 0.07, 0.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_olho")
+
+[node name="Perna1" type="MeshInstance3D" parent="Modelos/Ceifador"]
+position = Vector3(-0.19, 0.35, 0)
+scale = Vector3(0.4, 0.7, 0.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_tronco")
+
+[node name="Garra1" type="MeshInstance3D" parent="Modelos/Ceifador"]
+position = Vector3(-0.43, 1.05, 0.16)
+scale = Vector3(0.17, 0.66, 0.2)
+rotation = Vector3(0.46, 0, -0.25)
+mesh = SubResource("cone_couro")
+
+[node name="Olho3" type="MeshInstance3D" parent="Modelos/Ceifador"]
+position = Vector3(0.13, 1.67, 0.2)
+scale = Vector3(0.085, 0.07, 0.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_olho")
+
+[node name="Perna3" type="MeshInstance3D" parent="Modelos/Ceifador"]
+position = Vector3(0.19, 0.35, 0)
+scale = Vector3(0.4, 0.7, 0.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_tronco")
+
+[node name="Garra3" type="MeshInstance3D" parent="Modelos/Ceifador"]
+position = Vector3(0.43, 1.05, 0.16)
+scale = Vector3(0.17, 0.66, 0.2)
+rotation = Vector3(0.46, 0, 0.25)
+mesh = SubResource("cone_couro")
+
+[node name="Raiz1" type="MeshInstance3D" parent="Modelos/Ceifador"]
+position = Vector3(-0.29, 1.98, 0.01)
+scale = Vector3(0.18, 0.92, 0.2)
+rotation = Vector3(0, 0, 0.52)
+mesh = SubResource("cone_tronco")
+
+[node name="Raiz3" type="MeshInstance3D" parent="Modelos/Ceifador"]
+position = Vector3(0.29, 1.98, 0.01)
+scale = Vector3(0.18, 0.92, 0.2)
+rotation = Vector3(0, 0, -0.52)
+mesh = SubResource("cone_tronco")
+
+[node name="Matriarca" type="Node3D" parent="Modelos"]
+position = Vector3(0, 0, 0)
+scale = Vector3(1.7, 1.7, 1.7)
+
+[node name="Tronco" type="MeshInstance3D" parent="Modelos/Matriarca"]
+position = Vector3(0, 0.94, 0)
+scale = Vector3(1, 0.99, 0.88)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_vermelho")
+
+[node name="Mascara" type="MeshInstance3D" parent="Modelos/Matriarca"]
+position = Vector3(0, 1.63, 0)
+scale = Vector3(0.44, 0.43, 0.4)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("pole_pedra")
+
+[node name="Olho1" type="MeshInstance3D" parent="Modelos/Matriarca"]
+position = Vector3(-0.13, 1.67, 0.2)
+scale = Vector3(0.085, 0.07, 0.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_olho")
+
+[node name="Perna1" type="MeshInstance3D" parent="Modelos/Matriarca"]
+position = Vector3(-0.19, 0.35, 0)
+scale = Vector3(0.4, 0.7, 0.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_vermelho")
+
+[node name="Garra1" type="MeshInstance3D" parent="Modelos/Matriarca"]
+position = Vector3(-0.43, 1.05, 0.16)
+scale = Vector3(0.17, 0.66, 0.2)
+rotation = Vector3(0.46, 0, -0.25)
+mesh = SubResource("cone_couro")
+
+[node name="Olho3" type="MeshInstance3D" parent="Modelos/Matriarca"]
+position = Vector3(0.13, 1.67, 0.2)
+scale = Vector3(0.085, 0.07, 0.05)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("box_olho")
+
+[node name="Perna3" type="MeshInstance3D" parent="Modelos/Matriarca"]
+position = Vector3(0.19, 0.35, 0)
+scale = Vector3(0.4, 0.7, 0.43)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("body_vermelho")
+
+[node name="Garra3" type="MeshInstance3D" parent="Modelos/Matriarca"]
+position = Vector3(0.43, 1.05, 0.16)
+scale = Vector3(0.17, 0.66, 0.2)
+rotation = Vector3(0.46, 0, 0.25)
+mesh = SubResource("cone_couro")
+
+[node name="Manto" type="MeshInstance3D" parent="Modelos/Matriarca"]
+position = Vector3(0, 0.55, -0.1)
+scale = Vector3(1.17, 1.1, 1.04)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("cone_vermelho")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="Interface"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Estado" type="Label" parent="Interface/HUD"]
+text = "Oakhaven"
+mouse_filter = 2
+offset_left = 30
+offset_top = 24
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+
+[node name="Tempo" type="ProgressBar" parent="Interface/HUD"]
+offset_left = 30
+offset_right = 266
+offset_top = 58
+offset_bottom = 68
+show_percentage = false
+mouse_filter = 2
+
+[node name="Analogico" type="Control" parent="Interface/HUD"]
+anchor_left = 0
+anchor_right = 0
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 40
+offset_right = 152
+offset_top = -145
+offset_bottom = -33
+mouse_filter = 2
+
+[node name="Fundo" type="Polygon2D" parent="Interface/HUD/Analogico"]
+position = Vector2(56,56)
+polygon = PackedVector2Array(55.00, 0.00, 54.32, 8.60, 52.31, 17.00, 49.01, 24.97, 44.50, 32.33, 38.89, 38.89, 32.33, 44.50, 24.97, 49.01, 17.00, 52.31, 8.60, 54.32, 0.00, 55.00, -8.60, 54.32, -17.00, 52.31, -24.97, 49.01, -32.33, 44.50, -38.89, 38.89, -44.50, 32.33, -49.01, 24.97, -52.31, 17.00, -54.32, 8.60, -55.00, 0.00, -54.32, -8.60, -52.31, -17.00, -49.01, -24.97, -44.50, -32.33, -38.89, -38.89, -32.33, -44.50, -24.97, -49.01, -17.00, -52.31, -8.60, -54.32, -0.00, -55.00, 8.60, -54.32, 17.00, -52.31, 24.97, -49.01, 32.33, -44.50, 38.89, -38.89, 44.50, -32.33, 49.01, -24.97, 52.31, -17.00, 54.32, -8.60)
+color = Color(0.09,0.14,0.14,0.76)
+
+[node name="Alavanca" type="Polygon2D" parent="Interface/HUD/Analogico"]
+position = Vector2(56,56)
+polygon = PackedVector2Array(21.00, 0.00, 20.74, 3.29, 19.97, 6.49, 18.71, 9.53, 16.99, 12.34, 14.85, 14.85, 12.34, 16.99, 9.53, 18.71, 6.49, 19.97, 3.29, 20.74, 0.00, 21.00, -3.29, 20.74, -6.49, 19.97, -9.53, 18.71, -12.34, 16.99, -14.85, 14.85, -16.99, 12.34, -18.71, 9.53, -19.97, 6.49, -20.74, 3.29, -21.00, 0.00, -20.74, -3.29, -19.97, -6.49, -18.71, -9.53, -16.99, -12.34, -14.85, -14.85, -12.34, -16.99, -9.53, -18.71, -6.49, -19.97, -3.29, -20.74, -0.00, -21.00, 3.29, -20.74, 6.49, -19.97, 9.53, -18.71, 12.34, -16.99, 14.85, -14.85, 16.99, -12.34, 18.71, -9.53, 19.97, -6.49, 20.74, -3.29)
+color = Color(0.79,0.72,0.52,0.92)
+
+[node name="Ataque" type="Control" parent="Interface/HUD"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 1
+anchor_bottom = 1
+offset_left = -152
+offset_right = -40
+offset_top = -145
+offset_bottom = -33
+mouse_filter = 2
+
+[node name="Fundo" type="Polygon2D" parent="Interface/HUD/Ataque"]
+position = Vector2(56,56)
+polygon = PackedVector2Array(49.00, 0.00, 48.40, 7.67, 46.60, 15.14, 43.66, 22.25, 39.64, 28.80, 34.65, 34.65, 28.80, 39.64, 22.25, 43.66, 15.14, 46.60, 7.67, 48.40, 0.00, 49.00, -7.67, 48.40, -15.14, 46.60, -22.25, 43.66, -28.80, 39.64, -34.65, 34.65, -39.64, 28.80, -43.66, 22.25, -46.60, 15.14, -48.40, 7.67, -49.00, 0.00, -48.40, -7.67, -46.60, -15.14, -43.66, -22.25, -39.64, -28.80, -34.65, -34.65, -28.80, -39.64, -22.25, -43.66, -15.14, -46.60, -7.67, -48.40, -0.00, -49.00, 7.67, -48.40, 15.14, -46.60, 22.25, -43.66, 28.80, -39.64, 34.65, -34.65, 39.64, -28.80, 43.66, -22.25, 46.60, -15.14, 48.40, -7.67)
+color = Color(0.26,0.19,0.12,0.91)
+
+[node name="Texto" type="Label" parent="Interface/HUD/Ataque"]
+text = "Atacar"
+mouse_filter = 2
+anchor_right = 1
+anchor_bottom = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Reiniciar" type="Button" parent="Interface/HUD"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85
+offset_right = 85
+offset_top = -25
+offset_bottom = 25
+text = "Jogar novamente"
+
